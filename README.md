@@ -34,7 +34,7 @@ Typically, you can utilize it by providing only one parameter `token`
 
 ```yml
 ...
-+ uses: actions-mn/deploy-pages@main
++ uses: actions-mn/deploy-pages@v1
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -84,7 +84,7 @@ jobs:
       uses: actions-mn/cache@v1
 
     - name: Metanorma generate site
-      uses: actions-mn/build-and-publish@main
+      uses: actions-mn/build-and-publish@v1
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         destination: artifact
@@ -95,7 +95,7 @@ jobs:
     needs: build
     steps:
     - name: Deploy to GitHub Pages
-      uses: actions-mn/deploy-pages@main
+      uses: actions-mn/deploy-pages@v1
       with:
         token: ${{ secrets.PAT_TOKEN }}
 
@@ -104,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Deploy to GitHub Pages
-      uses: actions-mn/deploy-pages@main
+      uses: actions-mn/deploy-pages@v1
       with:
         token: ${{ secrets.PAT_TOKEN }}
 ```

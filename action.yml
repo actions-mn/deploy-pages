@@ -25,15 +25,12 @@ inputs:
 runs:
   using: "composite"
   steps:
-  - uses: actions/checkout@v6
-    with:
-      submodules: true
-      lfs: true
+  - uses: actions/checkout@v7
 
   - if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
-    uses: actions/download-artifact@v7
+    uses: actions/download-artifact@v8
     with:
-      name: github-pages
+      name: ${{ inputs.artifact-name }}
       path: ${{ inputs.source-dir }}
 
   # on default branch push
@@ -41,8 +38,8 @@ runs:
     uses: JamesIves/github-pages-deploy-action@v4
     with:
       folder: ${{ inputs.source-dir }}
-      branch: gh-pages
-      clean-exclude: pr-preview
+      branch: ${{ inputs.preview-branch }}
+      clean-exclude: ${{ inputs.umbrella-dir }}
       token: ${{ inputs.token }}
 
   # on pull request create/update
@@ -50,8 +47,8 @@ runs:
     uses: rossjrw/pr-preview-action@v1
     with:
       source-dir: ${{ inputs.source-dir }}
-      preview-branch: gh-pages
-      umbrella-dir: pr-preview
+      preview-branch: ${{ inputs.preview-branch }}
+      umbrella-dir: ${{ inputs.umbrella-dir }}
       action: auto
       qr-code: false
       token: ${{ inputs.token }}
@@ -61,8 +58,8 @@ runs:
     uses: rossjrw/pr-preview-action@v1
     with:
       source-dir: .
-      preview-branch: gh-pages
-      umbrella-dir: pr-preview
+      preview-branch: ${{ inputs.preview-branch }}
+      umbrella-dir: ${{ inputs.umbrella-dir }}
       action: auto
       qr-code: false
       token: ${{ inputs.token }}
